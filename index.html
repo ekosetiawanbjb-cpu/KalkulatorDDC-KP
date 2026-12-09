@@ -104,12 +104,12 @@ button {
     <h2>SPX Banjarbaru Utara</h2>
 
     <div class="toggle">
-        <button onclick="gantiBulan('oktober')" id="btnOktober" class="active">
-            Prod Oktober
+        <button onclick="gantiBulan('november')" id="btnOktober" class="active">
+            Prod November
         </button>
 
-        <button onclick="gantiBulan('november')" id="btnNovember">
-            Prod November
+        <button onclick="gantiBulan('desember')" id="btnNovember">
+            Prod Desember
         </button>
     </div>
 
@@ -162,24 +162,9 @@ button {
 </div>
 
 <script>
-  let bulanAktif = "oktober";
+  let bulanAktif = "november";
 
 const DATA = {
-
-    oktober: {
-        dedicated: {
-            t1: 1820,
-            t2: 2970,
-            b1: 800,
-            b2: 1100
-        },
-        plus: {
-            t1: 815,
-            t2: 1835,
-            b1: 525,
-            b2: 900
-        }
-    },
 
     november: {
         dedicated: {
@@ -194,6 +179,21 @@ const DATA = {
             b1: 525,
             b2: 900
         }
+    },
+
+    desember: {
+        dedicated: {
+            t1: 1580,
+            t2: 2565,
+            b1: 800,
+            b2: 1100
+        },
+        plus: {
+            t1: 715,
+            t2: 1585,
+            b1: 525,
+            b2: 900
+        }
     }
 
 };
@@ -202,13 +202,13 @@ const DATA = {
 
     bulanAktif = bulan;
 
-    document.getElementById("btnOktober").classList.remove("active");
     document.getElementById("btnNovember").classList.remove("active");
+    document.getElementById("btnDesember").classList.remove("active");
 
-    if(bulan === "oktober"){
-        document.getElementById("btnOktober").classList.add("active");
-    }else{
+    if(bulan === "november"){
         document.getElementById("btnNovember").classList.add("active");
+    }else{
+        document.getElementById("btnDesember").classList.add("active");
     }
 
 }
